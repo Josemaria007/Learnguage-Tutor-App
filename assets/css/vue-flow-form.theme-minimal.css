@@ -1,0 +1,380 @@
+/*!
+    Copyright (c) 2020 - present, DITDOT Ltd. - MIT Licence
+    https://github.com/ditdot-dev/vue-flow-form
+    https://www.ditdot.hr/en
+*/
+
+/*
+  basic theme color and font styles
+*/
+
+:root {
+
+    --custom-vff-bg-color: #ffffff; /* --whiteColor */
+
+    --custom-vff-main-text-color: #000000; /* --blackColor */
+
+    --custom-vff-secondary-text-color: #7b7b8a; /* --paragraphColor */
+
+    --custom-vff-tertiary-text-color: #f1f1f1;
+
+    --custom-vff-main-accent-color: #ff7e84; /* --mainColor */
+
+    --custom-vff-secondary-accent-color: #30bead; /* --secondaryColor */
+
+}
+
+
+.vff,
+.vff textarea,
+.vff input,
+.vff select,
+.vff select option,
+.vff kbd,
+.vff-header,
+.vff-footer {
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* override if needed when using not-standalone option */
+    margin: 0;
+    background-color: transparent;
+}
+
+.vff {
+    color: var(--custom-vff-main-text-color);
+}
+
+.vff.vff-not-standalone {
+    background-color: var(--custom-vff-bg-color);
+    color: var(--custom-vff-main-text-color);
+}
+
+header.vff-header {
+    background-color: var(--custom-vff-secondary-accent-color);
+}
+
+header.vff-header svg.f-logo {
+    fill: rgba(0, 0, 0, 0.9);
+}
+
+.vff input[type="text"],
+.vff input[type="number"],
+.vff input[type="tel"],
+.vff input[type="email"],
+.vff input[type="url"],
+.vff input[type="password"],
+.vff input[type="date"],
+.vff textarea,
+.vff span.faux-form {
+    border-bottom-color: var(--custom-vff-secondary-text-color);
+}
+
+.vff textarea,
+.vff input,
+.vff select option {
+    color: var(--custom-vff-main-text-color);
+}
+
+.vff a,
+.vff a:active {
+    color: var(--custom-vff-main-text-color);
+}
+
+/* placeholder */
+.vff ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+    color: var(--custom-vff-secondary-text-color);
+    opacity: 1;
+    font-weight: 300;
+}
+
+.vff ::-moz-placeholder { /* Firefox 19+ */
+    color: var(--custom-vff-secondary-text-color);
+    opacity: 1;
+    font-weight: 300;
+}
+
+.vff :-ms-input-placeholder { /* IE 10+ */
+    color: var(--custom-vff-secondary-text-color) !important;
+    opacity: 1 !important;
+    font-weight: 300 !important;
+}
+
+.vff :-moz-placeholder { /* Firefox 18- */
+    color: #999;
+    opacity: 1;
+    font-weight: 300;
+}
+
+/* faux input type date placeholder for iOS */
+.vff.vff-is-ios .field-date:not(.f-has-value) .f-answer > span::before {
+    color: var(--custom-vff-secondary-text-color);
+    font-weight: 300;
+    font-size: .72em;
+}
+
+/* field-multiplechoice */
+.vff ul.f-radios li {
+    border: 1px solid var(--custom-vff-secondary-text-color);
+}
+
+.vff ul.f-radios li.f-selected,
+.vff ul.f-radios li:active {
+    border-color: var(--custom-vff-main-text-color);
+    background-color: var(--custom-vff-tertiary-text-color);
+}
+
+.vff ul.f-radios li.f-other.f-selected input {
+    color: inherit;
+}
+
+.vff .f-key {
+    color: var(--custom-vff-secondary-text-color);
+}
+
+/* field-dropdown */
+.vff span.f-empty {
+    color: var(--custom-vff-secondary-text-color);
+}
+
+.vff span.f-answered {
+    color: var(--custom-vff-main-text-color);
+}
+
+.vff .f-arrow-down svg {
+    fill: var(--custom-vff-main-text-color);
+}
+
+/* field matrix */
+.vff .f-matrix-table {
+    border-collapse: separate;
+    border-spacing: 0 .6em;
+}
+
+.vff .f-matrix-table thead th {
+    padding-bottom: 0;
+}
+
+.vff .f-matrix-table td {
+    border: 1px solid var(--custom-vff-secondary-text-color);
+    border-right: hidden;
+    border-left: hidden;
+}
+
+.vff .f-matrix-table td:first-child {
+    border-left: 1px solid var(--custom-vff-secondary-text-color);
+}
+
+.vff .f-matrix-table td:last-child {
+    border-right: 1px solid var(--custom-vff-secondary-text-color);
+}
+
+.vff .f-matrix-table thead td:first-child {
+    border: none;
+}
+
+.vff .f-field-svg {
+    color: var(--custom-vff-secondary-text-color);
+    border-width: 2px;
+}
+
+.vff .f-field-control:checked ~ .f-field-mask .f-field-svg {
+    color: var(--custom-vff-main-text-color);
+}
+
+/*matrix scrollbar*/
+.vff .f-matrix-wrap::-webkit-scrollbar {
+    height: 10px;
+}
+
+.vff .f-matrix-wrap::-webkit-scrollbar-track {
+    background-color: var(--custom-vff-tertiary-text-color);
+}
+
+.vff .f-matrix-wrap::-webkit-scrollbar-thumb {
+    background-color: var(--custom-vff-secondary-text-color);
+}
+
+/* buttons */
+.vff .o-btn-action {
+    background-color: var(--mainColor);
+    -webkit-transition: var(--transition);
+    transition: var(--transition);
+    padding: 15px 32px;
+    color: var(--whiteColor);
+    display: inline-block;
+    border-radius: 5px;
+    position: relative;
+    border: none;
+    text-decoration: none;
+}
+
+.vff .o-btn-action:hover,
+.vff .o-btn-action:focus {
+    background-color: var(--mainColor);
+    color: var(--whiteColor);
+    box-shadow: 0px 0px 0px 2.5px var(--whiteColor) inset, 0px 0px 0px 3px var(--mainColor);
+}
+
+/* footer */
+
+
+/* alerts */
+.vff .text-alert,
+.vff .f-invalid {
+    color: #F5554A;
+}
+
+.vff .text-success {
+    color: #4CAF50;
+}
+
+/* text-muted */
+.vff span.f-tagline,
+.vff span.f-sub,
+.vff p.f-description,
+.vff .text-muted {
+    color: var(--custom-vff-secondary-text-color);
+}
+
+/*
+  dark mode styles
+*/
+
+@media (prefers-color-scheme: dark) {
+    :root {
+
+        --custom-vff-bg-color: #ffffff; /* --whiteColor */
+
+        --custom-vff-main-text-color: #000000; /* --blackColor */
+
+        --custom-vff-secondary-text-color: #7b7b8a; /* --paragraphColor */
+
+        --custom-vff-tertiary-text-color: #f1f1f1;
+
+        --custom-vff-main-accent-color: #ff7e84; /* --mainColor */
+
+        --custom-vff-secondary-accent-color: #30bead; /* --secondaryColor */
+
+    }
+
+    header.vff-header {
+        background-color: #313640;
+    }
+
+    header.vff-header svg.f-logo {
+        fill: var(--custom-vff-main-accent-color);
+    }
+
+    .vff textarea,
+    .vff input,
+    .vff select option {
+        color: var(--custom-vff-main-accent-color);
+    }
+
+    .vff input[type=date]::-webkit-calendar-picker-indicator {
+        filter: invert(100%);
+    }
+
+    .vff span.f-answered {
+        color: var(--custom-vff-main-accent-color);
+    }
+
+    .vff .f-arrow-down svg {
+        fill: var(--custom-vff-main-accent-color);
+    }
+
+    .vff .text-success {
+        color: var(--custom-vff-main-accent-color);
+    }
+
+    /* footer */
+    .vff-footer {
+        bottom: 0;
+        font-weight: 300;
+        line-height: 1.2;
+        position: absolute;
+        right: 0;
+        width: 100%
+    }
+
+    .vff-footer .footer-inner-wrap {
+        padding: 11px 20px 12px;
+        text-align: right
+    }
+
+    .vff-footer .f-nav, .vff-footer .f-progress, .vff-footer .f-timer {
+        display: inline-block
+    }
+
+    .vff-footer .f-timer {
+        font-family: monospace;
+        font-size: 17px;
+        margin-left: .18em
+    }
+
+    .vff-footer .f-next, .vff-footer .f-prev, .vff-footer .f-progress {
+        margin: 0 .18em;
+        padding: .2em
+    }
+
+    .vff-footer .f-progress {
+        position: relative;
+        top: -1px
+    }
+
+    .vff-footer a.f-disabled {
+        cursor: default;
+        opacity: .4;
+        pointer-events: none
+    }
+
+    .vff-footer .f-next svg, .vff-footer .f-prev svg {
+        display: inline-block;
+        height: 13px;
+        -webkit-transition: fill .2s ease 0s;
+        transition: fill .2s ease 0s;
+        width: 23px
+    }
+
+    .vff-footer .f-nav-text {
+        display: none
+    }
+
+    .vff-footer .f-progress-bar {
+        display: inline-block;
+        height: 1px;
+        margin: 0 6px 0 0;
+        position: static;
+        vertical-align: middle;
+        width: 64px;
+        background-color: var(--mainColor);
+    }
+
+    .vff-footer .f-progress-bar-inner {
+        height: 1px;
+        -webkit-transition: width .3s ease;
+        transition: width .3s ease
+    }
+
+    /* field-multiplechoice */
+    .vff ul.f-radios li.f-selected {
+        color: var(--custom-vff-main-accent-color);
+    }
+
+    .vff ul.f-radios li {
+        font-weight: 900;
+        color: var(--custom-vff-secondary-text-color);
+    }
+
+    .vff .f-key {
+        font-weight: 400;
+        color: var(--custom-vff-main-accent-color);
+    }
+
+    /* field matrix */
+    .vff .f-matrix-wrap::-webkit-scrollbar-thumb {
+        background-color: var(--custom-vff-main-accent-color);
+    }
+}

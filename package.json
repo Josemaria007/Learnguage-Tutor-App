@@ -1,0 +1,27 @@
+{
+  "name": "Tutor_App",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node init && nuxt build",
+    "dev": "node init && nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^0.11.3",
+    "axios": "^1.15.0",
+    "bootstrap": "^5.3.8",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
+    "nuxt": "^4.4.2",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.32",
+    "vue-router": "^5.0.4",
+    "vue-toastification": "^2.0.0-rc.5"
+  },
+  "devDependencies": {
+    "vite-tsconfig-paths": "^6.1.1"
+  }
+}
